@@ -27,7 +27,7 @@ def project(p):
     details = ''.join(f'<li>{esc(x)}</li>' for x in p["highlights"])
     limit = f'<p class="limit">{esc(p["limits"])}</p>' if p.get("limits") else ""
     return f'''<article class="project panel{featured}" id="{esc(p["id"])}" data-categories="{cats}">
-    <div class="project-top"><span class="eyebrow">{esc(p["category"])}</span><span class="status"><i></i> Implemented</span></div>
+    <div class="project-top"><span class="eyebrow">{esc(p["category"])}</span><span class="status"><i></i> {esc(p.get("status", "Implemented"))}</span></div>
     <div class="project-content"><div><h3>{esc(p["title"])}</h3><p>{esc(p["summary"])}</p>{metric_list(p["metrics"])}<ul>{details}</ul>{limit}</div><div class="project-visual {esc(p["visual"])}">{visual(p["visual"])}</div></div>
     {chips(p["tags"])}<div class="project-links">{links}</div></article>'''
 def concept(p):

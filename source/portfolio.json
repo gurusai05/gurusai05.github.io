@@ -12,7 +12,11 @@
       "id": "incident-response-ai-lab",
       "title": "Incident Response AI Lab",
       "category": "Applied AI · RAG · Agent evaluation",
-      "filters": ["Applied AI","Evaluation & safety","AI systems"],
+      "filters": [
+        "Applied AI",
+        "Evaluation & safety",
+        "AI systems"
+      ],
       "featured": true,
       "summary": "A collection of evidence-grounded AI prototypes for technical incident response. Retrieve runbooks, generate a cited answer when evidence exists, and evaluate deterministic routing and structured model outputs.",
       "highlights": [
@@ -20,101 +24,422 @@
         "Live restricted-key OpenAI request returned a grounded HTTP 429 draft citing API02. Unrelated lunch query abstained before generation.",
         "Three deterministic agent-routing policies, 40 synthetic cases, 120 replay runs; 33 automated tests passed locally and GitHub Actions CI passed."
       ],
-      "metrics": [{"value":"33/33","label":"Automated tests passed"},{"value":"28/28","label":"Normalized development cases"},{"value":"9/12","label":"Additional challenge cases"}],
+      "metrics": [
+        {
+          "value": "33/33",
+          "label": "Automated tests passed"
+        },
+        {
+          "value": "28/28",
+          "label": "Normalized development cases"
+        },
+        {
+          "value": "9/12",
+          "label": "Additional challenge cases"
+        }
+      ],
       "limits": "Retrieval and routing tests use a small synthetic dataset. The live API request is a functional check; the benchmark does not measure model accuracy. Challenge misses remain.",
-      "tags": ["Python","OpenAI API","scikit-learn","TF-IDF","RAG","unittest","JSON"],
-      "links": [{"label":"Source & README","url":"https://github.com/gurusai05/incident-response-ai-lab"},{"label":"Evaluation report","url":"https://github.com/gurusai05/incident-response-ai-lab/blob/main/Report.html"},{"label":"Live test evidence","url":"https://github.com/gurusai05/incident-response-ai-lab/tree/main/evidence"},{"label":"CI runs","url":"https://github.com/gurusai05/incident-response-ai-lab/actions"}],
-      "visual":"incident"
+      "tags": [
+        "Python",
+        "OpenAI API",
+        "scikit-learn",
+        "TF-IDF",
+        "RAG",
+        "unittest",
+        "JSON"
+      ],
+      "links": [
+        {
+          "label": "Source & README",
+          "url": "https://github.com/gurusai05/incident-response-ai-lab"
+        },
+        {
+          "label": "Evaluation report",
+          "url": "https://github.com/gurusai05/incident-response-ai-lab/blob/main/Report.html"
+        },
+        {
+          "label": "Live test evidence",
+          "url": "https://github.com/gurusai05/incident-response-ai-lab/tree/main/evidence"
+        },
+        {
+          "label": "CI runs",
+          "url": "https://github.com/gurusai05/incident-response-ai-lab/actions"
+        }
+      ],
+      "visual": "incident"
     },
     {
-      "id":"spark",
-      "title":"SPARK — Desktop AI Assistant",
-      "category":"Applied AI · Audio interface",
-      "filters":["Applied AI","AI systems"],
-      "summary":"A Windows desktop assistant integrating the OpenAI API with audio capture, transcription, and name-triggered responses for conversations.",
-      "highlights":["PySide6 desktop interface and microphone/system audio capture.","SoundCard and NumPy audio handling; packaged as a Windows installer."],
-      "metrics":[{"value":"Windows","label":"Packaged desktop prototype"}],
-      "limits":"Local prototype; no public deployment or latency/accuracy benchmark claimed.",
-      "tags":["Python","OpenAI API","PySide6","SoundCard","NumPy"],
-      "links":[],
-      "visual":"spark"
+      "id": "spark",
+      "title": "SPARK — Desktop AI Assistant",
+      "category": "Applied AI · Audio interface",
+      "filters": [
+        "Applied AI",
+        "AI systems"
+      ],
+      "summary": "A Windows desktop assistant integrating the OpenAI API with audio capture, transcription, and name-triggered responses for conversations.",
+      "highlights": [
+        "PySide6 desktop interface and microphone/system audio capture.",
+        "SoundCard and NumPy audio handling; packaged as a Windows installer."
+      ],
+      "metrics": [
+        {
+          "value": "Windows",
+          "label": "Packaged desktop prototype"
+        }
+      ],
+      "limits": "Local prototype; source deliberately not published. No public deployment or latency/accuracy benchmark claimed.",
+      "tags": [
+        "Python",
+        "OpenAI API",
+        "PySide6",
+        "SoundCard",
+        "NumPy"
+      ],
+      "links": [],
+      "visual": "spark",
+      "status": "Local prototype"
     },
     {
-      "id":"infrastructure-inventory",
-      "title":"Infrastructure Inventory API",
-      "category":"AI systems · Data infrastructure",
-      "filters":["AI systems","Reliability & cloud"],
-      "summary":"A typed REST service for infrastructure asset and IP inventory, a reusable foundation for data-intensive AI services.",
-      "highlights":["1,000 synthetic assets and 1,000 IP addresses; filtering, pagination and summary endpoints.","50,000-request local load test at 100 concurrent clients exceeded 1,000 requests/sec.","Prometheus and Alertmanager verified a critical API availability alert during a container shutdown, followed by recovery."],
-      "metrics":[{"value":"1,092","label":"Requests/sec · local 50k run"},{"value":"175 ms","label":"p95 · separate local run"}],
-      "limits":"Local synthetic workload, not model inference throughput or production performance. The separate p95 test reported zero failures.",
-      "tags":["FastAPI","PostgreSQL","Docker","SQL","Prometheus","Alertmanager"],
-      "links":[],
-      "visual":"api"
+      "id": "infrastructure-inventory",
+      "title": "Infrastructure Intelligence IPAM",
+      "category": "AI systems · Data infrastructure",
+      "filters": [
+        "AI systems",
+        "Reliability & cloud"
+      ],
+      "summary": "A typed REST service for infrastructure asset and IP inventory, a reusable foundation for data-intensive AI services.",
+      "highlights": [
+        "1,000 synthetic assets and 1,000 IP addresses; filtering, pagination and summary endpoints.",
+        "Connection pooling and multi-worker scaling raised throughput from 80.56 to 1,007.22 req/s in comparable 5,000-request local tests.",
+        "Sustained 50,000-request local test at concurrency 100: 1,092.56 req/s, 179 ms p95, zero failed requests.",
+        "Prometheus and Alertmanager recorded an API availability alert during a container shutdown and subsequent recovery."
+      ],
+      "metrics": [
+        {
+          "value": "1,092",
+          "label": "Requests/sec · 50k local test"
+        },
+        {
+          "value": "179 ms",
+          "label": "p95 · same test"
+        },
+        {
+          "value": "0",
+          "label": "Failed requests · 50k test"
+        }
+      ],
+      "limits": "Local synthetic Docker workload against one API endpoint, not model inference or production capacity. Long-duration reliability and mixed read/write workloads remain untested.",
+      "tags": [
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "SQL",
+        "Prometheus",
+        "Alertmanager"
+      ],
+      "links": [
+        {
+          "label": "Source & README",
+          "url": "https://github.com/gurusai05/infrastructure-intelligence-ipam"
+        },
+        {
+          "label": "Performance report",
+          "url": "https://github.com/gurusai05/infrastructure-intelligence-ipam/blob/main/docs/performance-engineering.md"
+        },
+        {
+          "label": "50k benchmark evidence",
+          "url": "https://github.com/gurusai05/infrastructure-intelligence-ipam/blob/main/evidence/ipam-api-v4-20261216-135219/requests-50000-concurrency-100.txt"
+        },
+        {
+          "label": "Alert lifecycle evidence",
+          "url": "https://github.com/gurusai05/infrastructure-intelligence-ipam/blob/main/evidence/reliability/alert-lifecycle.txt"
+        }
+      ],
+      "visual": "api"
     },
     {
-      "id":"http-recovery",
-      "title":"HTTP Failover & Process Recovery",
-      "category":"Reliability · Service engineering",
-      "filters":["AI systems","Reliability & cloud"],
-      "summary":"A Python gateway and two backends with health checks, process recovery and retry behavior—relevant to resilient inference-serving services.",
-      "highlights":["Two early runs timed out; the fix skips exited processes and allows time for retry.","Three local Windows retests served 180 successful requests; replacement passed health check before rejoining rotation."],
-      "metrics":[{"value":"180","label":"Successful requests · 3 runs"}],
-      "tags":["Python","HTTP","GitHub Actions"],
-      "links":[{"label":"Code & test logs","url":"https://github.com/gurusai05/http-failover-recovery"},{"label":"Windows + Ubuntu CI","url":"https://github.com/gurusai05/http-failover-recovery/actions/runs/49076531685"}],
-      "visual":"failover"
+      "id": "http-recovery",
+      "title": "HTTP Failover & Process Recovery",
+      "category": "Reliability · Service engineering",
+      "filters": [
+        "AI systems",
+        "Reliability & cloud"
+      ],
+      "summary": "A Python gateway and two backends with health checks, process recovery and retry behavior—relevant to resilient inference-serving services.",
+      "highlights": [
+        "Two early runs timed out; the fix skips exited processes and allows time for retry.",
+        "Three local Windows retests served 180 successful requests; replacement passed health check before rejoining rotation."
+      ],
+      "metrics": [
+        {
+          "value": "180",
+          "label": "Successful requests · 3 runs"
+        }
+      ],
+      "tags": [
+        "Python",
+        "HTTP",
+        "GitHub Actions"
+      ],
+      "links": [
+        {
+          "label": "Source & test logs",
+          "url": "https://github.com/gurusai05/http-failover-recovery"
+        },
+        {
+          "label": "Windows + Ubuntu CI",
+          "url": "https://github.com/gurusai05/http-failover-recovery/actions/runs/49076531685"
+        }
+      ],
+      "visual": "failover"
     },
     {
-      "id":"aws-recovery",
-      "title":"Multi-AZ Recovery on AWS",
-      "category":"Reliability · Cloud architecture",
-      "filters":["AI systems","Reliability & cloud"],
-      "summary":"A controlled infrastructure failure drill with two private EC2 servers across availability zones. Auto Scaling replaced a terminated server and restored two healthy targets.",
-      "highlights":["150 of 158 probes succeeded; eight failed during the drill.","Two healthy targets observed after 154.85 seconds; all 20 Terraform-managed resources removed afterward."],
-      "metrics":[{"value":"154.85 s","label":"Two healthy targets"},{"value":"150/158","label":"Successful probes"}],
-      "tags":["Terraform","EC2","Auto Scaling","ALB"],
-      "links":[{"label":"Code & findings","url":"https://github.com/gurusai05/aws-multi-az-recovery"},{"label":"Test logs","url":"https://github.com/gurusai05/aws-multi-az-recovery/tree/main/evidence"}],
-      "visual":"cloud"
+      "id": "aws-recovery",
+      "title": "Multi-AZ Recovery on AWS",
+      "category": "Reliability · Cloud architecture",
+      "filters": [
+        "AI systems",
+        "Reliability & cloud"
+      ],
+      "summary": "A controlled infrastructure failure drill with two private EC2 servers across availability zones. Auto Scaling replaced a terminated server and restored two healthy targets.",
+      "highlights": [
+        "150 of 158 probes succeeded; eight failed during the drill.",
+        "Two healthy targets observed after 154.85 seconds; all 20 Terraform-managed resources removed afterward."
+      ],
+      "metrics": [
+        {
+          "value": "154.85 s",
+          "label": "Two healthy targets"
+        },
+        {
+          "value": "150/158",
+          "label": "Successful probes"
+        }
+      ],
+      "tags": [
+        "Terraform",
+        "EC2",
+        "Auto Scaling",
+        "ALB"
+      ],
+      "links": [
+        {
+          "label": "Source & findings",
+          "url": "https://github.com/gurusai05/aws-multi-az-recovery"
+        },
+        {
+          "label": "Test logs",
+          "url": "https://github.com/gurusai05/aws-multi-az-recovery/tree/main/evidence"
+        }
+      ],
+      "visual": "cloud"
     },
     {
-      "id":"aws-terraform",
-      "title":"AWS Infrastructure Automation",
-      "category":"Cloud · Infrastructure as code",
-      "filters":["Reliability & cloud","AI systems"],
-      "summary":"Repeatable VPC, public/private subnet, routing, security group and EC2/Nginx provisioning using Terraform, with GitHub Actions validation.",
-      "highlights":["Verified provisioning and teardown of 11 resources."],
-      "metrics":[{"value":"11","label":"Resources removed in teardown"}],
-      "tags":["AWS","Terraform","GitHub Actions"],
-      "links":[{"label":"Repository","url":"https://github.com/gurusai05/aws-terraform-infrastructure"}],
-      "visual":"cloud"
+      "id": "aws-terraform",
+      "title": "AWS Infrastructure Automation",
+      "category": "Cloud · Infrastructure as code",
+      "filters": [
+        "Reliability & cloud",
+        "AI systems"
+      ],
+      "summary": "Repeatable VPC, public/private subnet, routing, security group and EC2/Nginx provisioning using Terraform, with GitHub Actions validation.",
+      "highlights": [
+        "Verified provisioning and teardown of 11 resources."
+      ],
+      "metrics": [
+        {
+          "value": "11",
+          "label": "Resources removed in teardown"
+        }
+      ],
+      "tags": [
+        "AWS",
+        "Terraform",
+        "GitHub Actions"
+      ],
+      "links": [
+        {
+          "label": "Source & README",
+          "url": "https://github.com/gurusai05/aws-terraform-infrastructure"
+        }
+      ],
+      "visual": "cloud"
     },
     {
-      "id":"health-monitoring",
-      "title":"Automated System Health Monitoring",
-      "category":"Monitoring · Operational automation",
-      "filters":["Reliability & cloud"],
-      "summary":"Python CPU monitoring service with sustained-threshold detection, alert cooldowns, rotating logs and secure credential storage.",
-      "highlights":["Verified scheduled execution and email delivery."],
-      "metrics":[],
-      "limits":"Sustained-load triggering remains to be tested.",
-      "tags":["Python","Monitoring","Alerting"],
-      "links":[],
-      "visual":"monitor"
+      "id": "health-monitoring",
+      "title": "System Health Monitor",
+      "category": "Monitoring · Operational automation",
+      "filters": [
+        "Reliability & cloud"
+      ],
+      "summary": "Portable Python monitoring prototype that distinguishes brief CPU spikes from sustained load, throttles duplicate alerts, and stores email credentials in the operating system keyring.",
+      "highlights": [
+        "Consecutive CPU sampling above 90%, a 30-sample sustained-load threshold, and a 900-second monotonic cooldown.",
+        "Rotating logs, configurable email settings, TLS and a no-email dry-run option.",
+        "Eight automated policy tests passed in a separate validation environment; original local monitor demonstrated scheduled execution and email delivery."
+      ],
+      "metrics": [
+        {
+          "value": "8/8",
+          "label": "Automated policy tests"
+        },
+        {
+          "value": "900 s",
+          "label": "Alert cooldown"
+        }
+      ],
+      "limits": "Original prototype email delivery was observed; updated public version SMTP delivery and sustained real CPU load are not yet verified. The policy counts samples, not elapsed wall time.",
+      "tags": [
+        "Python",
+        "psutil",
+        "unittest",
+        "keyring",
+        "SMTP/TLS",
+        "Monitoring"
+      ],
+      "links": [
+        {
+          "label": "Source & README",
+          "url": "https://github.com/gurusai05/system-health-monitor"
+        },
+        {
+          "label": "Unit tests",
+          "url": "https://github.com/gurusai05/system-health-monitor/blob/main/test_monitor_policy.py"
+        },
+        {
+          "label": "Test evidence",
+          "url": "https://github.com/gurusai05/system-health-monitor/blob/main/evidence/automated-tests.txt"
+        }
+      ],
+      "visual": "monitor"
     }
   ],
-  "concepts":[
-    {"title":"EKS deployment pipeline with GitOps","summary":"A path from pull request to Kubernetes rollout: container build, tests, image scan, registry publishing, Helm and Argo CD sync, environment promotion, rolling/canary/rollback strategies.","tags":["EKS","Docker","Helm","Argo CD"]},
-    {"title":"Kubernetes observability & incident simulation","summary":"Plan workload health, saturation, latency, Prometheus/Grafana dashboards, severity-based alerts, incident timeline, root-cause analysis and remediation.","tags":["Prometheus","Grafana","Kubernetes"]},
-    {"title":"Redis resilience and recovery lab","summary":"Explore replication and failover, latency and memory dashboards, persistence verification, recovery procedures and documentation in a controlled lab.","tags":["Redis","Linux","Prometheus"]},
-    {"title":"Secure CI/CD supply-chain blueprint","summary":"Propose dependency checks, secret scanning, image provenance, branch protection, scoped short-lived cloud credentials, promotion and release audit trail.","tags":["GitHub Actions","IAM","DevSecOps"]},
-    {"title":"Developer self-service deployment template","summary":"Plan a reusable service scaffold with CI templates, Helm configuration, environment overlays, dashboards, service ownership, runbooks and proposed SLOs.","tags":["Platform Engineering","Helm","GitOps"]}
+  "concepts": [
+    {
+      "title": "EKS deployment pipeline with GitOps",
+      "summary": "A path from pull request to Kubernetes rollout: container build, tests, image scan, registry publishing, Helm and Argo CD sync, environment promotion, rolling/canary/rollback strategies.",
+      "tags": [
+        "EKS",
+        "Docker",
+        "Helm",
+        "Argo CD"
+      ]
+    },
+    {
+      "title": "Kubernetes observability & incident simulation",
+      "summary": "Plan workload health, saturation, latency, Prometheus/Grafana dashboards, severity-based alerts, incident timeline, root-cause analysis and remediation.",
+      "tags": [
+        "Prometheus",
+        "Grafana",
+        "Kubernetes"
+      ]
+    },
+    {
+      "title": "Redis resilience and recovery lab",
+      "summary": "Explore replication and failover, latency and memory dashboards, persistence verification, recovery procedures and documentation in a controlled lab.",
+      "tags": [
+        "Redis",
+        "Linux",
+        "Prometheus"
+      ]
+    },
+    {
+      "title": "Secure CI/CD supply-chain blueprint",
+      "summary": "Propose dependency checks, secret scanning, image provenance, branch protection, scoped short-lived cloud credentials, promotion and release audit trail.",
+      "tags": [
+        "GitHub Actions",
+        "IAM",
+        "DevSecOps"
+      ]
+    },
+    {
+      "title": "Developer self-service deployment template",
+      "summary": "Plan a reusable service scaffold with CI templates, Helm configuration, environment overlays, dashboards, service ownership, runbooks and proposed SLOs.",
+      "tags": [
+        "Platform Engineering",
+        "Helm",
+        "GitOps"
+      ]
+    }
   ],
-  "skills":[
-    {"title":"Applied AI & retrieval","description":"Grounded generation, evidence selection and retrieval evaluation.","tags":["Python","OpenAI API","RAG","TF-IDF","scikit-learn","NumPy"]},
-    {"title":"Evaluation & safety","description":"Deterministic agent replay, citation checks, abstention, JSON validation and bounded tool actions.","tags":["Agent evaluation","Response validation","unittest","JSON","Restricted API credentials"]},
-    {"title":"AI application & data systems","description":"API development, structured persistence, desktop interfaces and audio capture.","tags":["FastAPI","PostgreSQL","SQL","PySide6","SoundCard","REST"]},
-    {"title":"Infrastructure & reliability","description":"Reproducible cloud provisioning, containerization, automation and monitoring.","tags":["AWS","Terraform","Docker","Linux","Git","GitHub Actions","Prometheus","Alertmanager","CI/CD","IaC"]},
-    {"title":"Architecture exploration","description":"Retained design concepts and areas for continued study; not claimed as deployed AI workloads.","tags":["Kubernetes","EKS","Argo CD","Helm","GitOps","Grafana","Redis","IAM","DevSecOps"]}
+  "skills": [
+    {
+      "title": "Applied AI & retrieval",
+      "description": "Grounded generation, evidence selection and retrieval evaluation.",
+      "tags": [
+        "Python",
+        "OpenAI API",
+        "RAG",
+        "TF-IDF",
+        "scikit-learn",
+        "NumPy"
+      ]
+    },
+    {
+      "title": "Evaluation & safety",
+      "description": "Deterministic agent replay, citation checks, abstention, JSON validation and bounded tool actions.",
+      "tags": [
+        "Agent evaluation",
+        "Response validation",
+        "unittest",
+        "JSON",
+        "Restricted API credentials"
+      ]
+    },
+    {
+      "title": "AI application & data systems",
+      "description": "API development, structured persistence, desktop interfaces and audio capture.",
+      "tags": [
+        "FastAPI",
+        "PostgreSQL",
+        "SQL",
+        "PySide6",
+        "SoundCard",
+        "REST"
+      ]
+    },
+    {
+      "title": "Infrastructure & reliability",
+      "description": "Reproducible cloud provisioning, containerization, automation and monitoring.",
+      "tags": [
+        "AWS",
+        "Terraform",
+        "Docker",
+        "Linux",
+        "Git",
+        "GitHub Actions",
+        "Prometheus",
+        "Alertmanager",
+        "CI/CD",
+        "IaC"
+      ]
+    },
+    {
+      "title": "Architecture exploration",
+      "description": "Retained design concepts and areas for continued study; not claimed as deployed AI workloads.",
+      "tags": [
+        "Kubernetes",
+        "EKS",
+        "Argo CD",
+        "Helm",
+        "GitOps",
+        "Grafana",
+        "Redis",
+        "IAM",
+        "DevSecOps"
+      ]
+    }
   ],
-  "education":[{"degree":"M.S. Cybersecurity Management","school":"Saint Leo University","year":"2026"},{"degree":"B.Tech. Computer Science","school":"PRIST University","year":"2018–2022"}]
+  "education": [
+    {
+      "degree": "M.S. Cybersecurity Management",
+      "school": "Saint Leo University",
+      "year": "2026"
+    },
+    {
+      "degree": "B.Tech. Computer Science",
+      "school": "PRIST University",
+      "year": "2018–2022"
+    }
+  ]
 }
